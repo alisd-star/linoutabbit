@@ -115,7 +115,7 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
 .brand img { width: 36px; height: 36px; border-radius: 9px; flex: none; }
 .brand-t { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 3px; }
 .brand-q { margin: 2px 0 0; font-size: 11px; color: var(--muted); line-height: 1.45; display: flex; flex-direction: column; align-items: center; text-align: center; }
-.bq-ref { font-family: var(--f-ar); font-size: 13px; }
+.bq-ref { font-family: var(--f-ar); font-size: 13px; white-space: nowrap; }
 .hero-q { display: flex; flex-direction: column; align-items: center; }
 .hero-q .bq-ref { font-size: 14px; }
 .hij { margin: 3px 0 0; font-size: 12.5px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -1025,7 +1025,7 @@ function render() {
   const view = V.tab === 'jour' ? dayView() : V.tab === 'semaine' ? weekView() : V.tab === 'mois' ? monthView() : hizbView();
   $('#root').innerHTML = `<div class="app">
     <div class="brand"><img src="${ICON}" alt=""><div class="brand-t">${wordmark(false)}</div><button type="button" class="icon-btn" data-act="settings" aria-label="Réglages">${ICON_GEAR}</button></div>
-    <p class="brand-q"><span class="ar" lang="ar">﴿ لِنُثَبِّتَ بِهِ فُؤَادَكَ ﴾</span><span class="bq-ref" lang="ar" dir="rtl" data-notr>الفرقان : 32</span><span class="q-fr">« Pour raffermir ton cœur »</span></p>
+    <p class="brand-q"><span class="bq-l1" lang="ar" dir="rtl"><span class="ar">﴿ لِنُثَبِّتَ بِهِ فُؤَادَكَ ﴾</span> <span class="bq-ref" data-notr>الفرقان : 32</span></span><span class="q-fr">« Pour raffermir ton cœur »</span></p>
     <header class="top">
       <div class="top-row"><div><p class="eyebrow"><b>${esc(rel)}</b></p><h1${isFri(k) ? ' class="fri"' : ''}>${esc(cap(fmtLong.format(d)))}</h1>${hij ? `<p class="hij">${esc(hij)}</p>` : ''}</div>
         <div class="rings">${tahHtml}<div class="ring ${st || ''}" aria-label="Progression du jour : ${pct(sc)}">${ringSvg(sc, 56, 6, stColor(st))}<span>${st === 'pause' ? '⏸' : pct(sc)}</span></div></div></div>
@@ -2105,7 +2105,7 @@ function renderOnb() {
   else body = `<h2>Avant de commencer</h2>${rulesList()}`;
   const last = key === 'consignes' || (o.edit && key === 'recap');
   $('#root').innerHTML = `<div class="onb">
-    ${o.step === 0 && !o.edit ? `<div class="onb-hero"><img src="${ICON}" alt="">${wordmark(true)}<p class="hero-q"><span class="ar" lang="ar">﴿ لِنُثَبِّتَ بِهِ فُؤَادَكَ ﴾</span><span class="bq-ref" lang="ar" dir="rtl" data-notr>الفرقان : 32</span><span class="hero-fr">« Pour raffermir ton cœur »</span></p><p>Quelques questions pour adapter l'appli à toi.</p><button type="button" class="link onb-restore" data-act="bk-start">Tu as déjà utilisé l'appli ? J'ai déjà une sauvegarde</button>${isNewHome() ? `<p class="hint mv-hint">Tu utilisais l'appli à l'ancienne adresse ? <a href="${OLD_URL}">Ouvre-la une fois</a> : ton suivi sera transféré ici.</p>` : ''}</div>` : ''}
+    ${o.step === 0 && !o.edit ? `<div class="onb-hero"><img src="${ICON}" alt="">${wordmark(true)}<p class="hero-q"><span class="bq-l1" lang="ar" dir="rtl"><span class="ar">﴿ لِنُثَبِّتَ بِهِ فُؤَادَكَ ﴾</span> <span class="bq-ref" data-notr>الفرقان : 32</span></span><span class="hero-fr">« Pour raffermir ton cœur »</span></p><p>Quelques questions pour adapter l'appli à toi.</p><button type="button" class="link onb-restore" data-act="bk-start">Tu as déjà utilisé l'appli ? J'ai déjà une sauvegarde</button>${isNewHome() ? `<p class="hint mv-hint">Tu utilisais l'appli à l'ancienne adresse ? <a href="${OLD_URL}">Ouvre-la une fois</a> : ton suivi sera transféré ici.</p>` : ''}</div>` : ''}
     ${o.mig ? '' : `<div><div class="steps">${STEPS.map((s, i) => `<i class="${i <= o.step ? 'on' : ''}"></i>`).join('')}</div><div class="steps-l" style="margin-top:6px">${STEPS.map((s, i) => i === o.step ? `<b>${s[1]}</b>` : `<span>${s[1]}</span>`).join('<span>·</span>')}</div></div>`}
     <div class="onb-card">${o.note ? `<p class="onb-note">${esc(o.note)}</p>` : ''}${body}${o.err ? `<p class="err">${esc(o.err)}</p>` : ''}</div>
     <div class="onb-nav">${o.mig ? '<button type="button" class="btn primary" data-act="onb-next">Valider</button>' : `${o.ret ? '<button type="button" class="btn" data-act="onb-undo">Annuler</button>' : o.edit && key === 'recap' ? '<button type="button" class="btn" data-act="onb-cancel">Annuler</button>' : o.step > 0 ? '<button type="button" class="btn" data-act="onb-back">Retour</button>' : o.edit ? '<button type="button" class="btn" data-act="onb-cancel">Annuler</button>' : ''}<button type="button" class="btn primary" data-act="onb-next">${o.ret ? 'Valider' : last ? (o.edit ? 'Enregistrer' : 'C\'est parti, بسم الله') : key === 'recap' ? 'Tout est bon' : 'Suivant'}</button>`}</div>
