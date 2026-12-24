@@ -2482,7 +2482,7 @@ function msgFlush() {
 }
 function msgSheet(s) {
   if (s.done) return `<div class="msg-done"><div class="msg-ic">${ICON_CHECK}</div><h2>${s.done === 'sent' ? 'Message envoyé' : 'Message gardé'}</h2><p class="msg-dua" lang="ar" data-notr>جزاك الله خيرًا</p>
-    <p class="hint">${s.done === 'sent' ? `On lit chaque message. Si tu as laissé un contact, on te répond bientôt, ${AR('إن شاء الله')}.` : 'Il partira tout seul dès que possible.'}</p></div>
+    <p class="hint">${s.done === 'sent' ? `On lit chaque message. Si tu as laissé un contact, on te répond bientôt, ${LANG === 'ar' ? 'إن شاء الله' : AR('إن شاء الله')}.` : 'Il partira tout seul dès que possible.'}</p></div>
     <div class="acts"><button type="button" class="btn primary" data-act="close">Fermer</button></div>`;
   const ph = { probleme: "Que s'est-il passé ? Sur quel écran ?", idee: "Ton idée pour l'appli…", mot: 'Ton message…', autre: 'Ton message…' }[s.type];
   return `<div class="sh-head"><div><h2>Nous écrire</h2><p class="hint">Un souci, une idée, un mot : ton message arrive à l'équipe de l'appli. On lit tout.</p></div></div>
