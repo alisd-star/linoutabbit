@@ -1512,7 +1512,9 @@ const RW = () => QR(C().vm.riw);
 /* riwaya de l'élève : celle du suivi par versets, sinon celle choisie (questionnaire, Réglages) */
 const riwOf = () => { const c = C(); return (c && ((c.vm && c.vm.riw) || c.riw)) || ''; };
 /* début d'un hizb dans la riwaya de l'élève (vide si pas de riwaya) */
-const hzDeb = h => { const r = riwOf(); return (r && HZ_DEB[r] && HZ_DEB[r][h - 1]) || ''; };
+/* le texte du complexe Roi Fahd écrit le tanwin ouvert avec des signes que la police Amiri dessine autrement : on met les vrais (U+08F0 à U+08F2) */
+const QFIX = t => t.replace(/\u0657/g, '\u08F0').replace(/\u065E/g, '\u08F1').replace(/\u0656/g, '\u08F2');
+const hzDeb = h => { const r = riwOf(); return QFIX((r && HZ_DEB[r] && HZ_DEB[r][h - 1]) || ''); };
 const debHtml = (h, num) => { const d = hzDeb(h); return d ? `<span class="hz-deb" lang="ar" dir="rtl" data-notr>${num ? h + ' · ' : ''}${d}…</span>` : ''; };
 const gidOf = (R, s, a) => R.cum[s - 1] + a;
 function saOf(R, g) { let lo = 1, hi = 114; while (lo < hi) { const m = (lo + hi + 1) >> 1; if (R.cum[m - 1] < g) lo = m; else hi = m - 1; } return [lo, g - R.cum[lo - 1]]; }
