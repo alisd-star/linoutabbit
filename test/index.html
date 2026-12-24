@@ -1424,7 +1424,7 @@ function monthView() {
 
 /* ---------- Hizb ---------- */
 function tahBanner() {
-  const tn = tahNext(); if (!tn) return '';
+  const tn = tahNext(); if (!tn || tahOut()) return '';
   const { next, n } = tn, N = tahGoal(next);
   let lines;
   if (N) {
