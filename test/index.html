@@ -2436,7 +2436,7 @@ function transferSheet() {
    et au plus une fois par jour un résumé d'activité (jours ouverts, objectifs validés). Jamais de nom, de hizb précis ni de notes. */
 const ST_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSf_h0peNWP3gClSU-cVGRl-RTfeNMNuumggWCRoMGGkAUSnCg/formResponse';
 const ST_F = { id: 756834206, type: 414945839, version: 509973222, pays: 181111970, civ: 2096245128, profil: 675067284, activite: 329273590 };
-const APP_V = '2026.11' + (STORE === 'lnthbt-v1' ? '' : '-test');
+const APP_V = '2026.12' + (STORE === 'lnthbt-v1' ? '' : '-test');
 const statsOn = () => !!(S.cfg && S.cfg.stats === 'yes');
 function stProfil() {
   const c = C(), g = [c.pass.on && (!c.pass.kinds || c.pass.kinds.includes('new')) && 'cn', c.pass.on && (!c.pass.kinds || c.pass.kinds.includes('rev')) && 'cr', c.rev.on && 'rev', c.wird.on && 'wird'].filter(Boolean);
