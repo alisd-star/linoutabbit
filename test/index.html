@@ -909,8 +909,9 @@ const tahOf = d => (S.log[d] && S.log[d].tah) || 0;
 /* a répondu « Non » pour تعاهدوا : pas de rond, et le jour J est un jour normal (sauf s'il indique y avoir participé) */
 const tahOut = () => !!(C().civ === 'no' || !(C().pass.on || C().rev.on) || (C().tah && C().tah.join === 'no'));
 const tahV = d => tahOf(d) || (tahOut() ? -1 : 0);
+/* le jour de تعاهدوا, les passages sont suspendus pour les inscrits du Dar Coran seulement */
 function isPassDay(d) {
-  const p = C().pass; if (!p.on || p.mode !== 'fixed' || isTahDay(d)) return false;
+  const p = C().pass; if (!p.on || p.mode !== 'fixed' || (isTahDay(d) && C().civ !== 'no')) return false;
   const mv = S.moves || [];
   if (mv.some(m => m.to === d)) return true;
   if (mv.some(m => m.from === d)) return false;
@@ -1168,7 +1169,7 @@ function dayView() {
   const fri = isFri(k) && k >= c.created;
   const ask = fri && k === t && !c.kahf.on && !S.meta.kahfAsked ? kahfAsk() : k === t && riwDue() ? riwAsk() : k === t && !c.stats && !S.meta.statsAsked && S.meta.tourSeen ? statsAsk() : '';
   return `${fri ? hadithCard(k) : ''}${banners(k)}${win}${ask}<section><div class="sec-head"><h2>Objectifs du jour</h2><span>${os.length ? `${doneN} sur ${os.length} terminés` : ''}</span></div>
-    ${cards.filter(Boolean).join('') || (c.pass.on && !tday ? '<p class="note">Pas d\'objectif aujourd\'hui.</p>' : '<p class="note">Aucun objectif actif. Active-les dans les réglages.</p>')}${tOut && !future && k >= c.created ? `<button type="button" class="link" data-act="tah-did">J'ai participé à ${AR('تعاهدوا')}</button>` : ''}</section>
+    ${cards.filter(Boolean).join('') || (c.pass.on && !tday ? '<p class="note">Pas d\'objectif aujourd\'hui.</p>' : '<p class="note">Aucun objectif actif. Active-les dans les réglages.</p>')}${tOut && c.civ !== 'no' && !future && k >= c.created ? `<button type="button" class="link" data-act="tah-did">J'ai participé à ${AR('تعاهدوا')}</button>` : ''}</section>
     ${c.pass.on && !tday ? nextPass(k, future) : ''}
     <p class="foot">${statsOn() ? 'Ton suivi reste sur ce téléphone. Seules des statistiques anonymes sont envoyées.' : 'Tes données restent sur ce téléphone, dans ce navigateur.'}</p>
     <p class="foot foot-msg"><button type="button" class="link" data-act="msg-open">Un souci, une idée ? Écris-nous</button></p>`;
