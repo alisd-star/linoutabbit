@@ -2451,10 +2451,12 @@ function stSend(type, extra) {
   put('id', S.meta.sid); put('type', type); put('version', APP_V); put('pays', C().country || 'FR'); put('civ', C().civ || 'yes'); put('profil', stProfil()); put('activite', extra || '');
   return fetch(ST_URL, { method: 'POST', mode: 'no-cors', body }).then(() => true, () => false);
 }
-/* « Nous écrire » : un message (problème, idée, mot) vers un Google Forms à part : Type, Message, Contact, Infos techniques.
+/* « Nous écrire » : un message (problème, idée, mot, autre) vers un Google Forms à part : Type, Message, Contact, Infos techniques.
    Rien ne part sans « Envoyer » ; le contact est facultatif ; les infos techniques se décochent (jamais de nom ni de notes).
    Le message attend dans S.meta.msgOut sans réseau, ou tant que le formulaire n'est pas branché (MSG.url vide), puis part tout seul. */
-const MSG = { url: '', f: { type: 0, msg: 0, contact: 0, info: 0 } };
+const MSG = { url: 'https://docs.google.com/forms/d/e/1FAIpQLSdumpzA5y5-XyJnhjlvdr0Gm6LHUiCC8n0eI9Xs9gdKKcR2Pw/formResponse', f: { type: 1683603831, msg: 1067282977, contact: 1918949777, info: 1337767066 } };
+/* « Type » est une liste déroulante dans le formulaire : on envoie exactement ces textes, sinon Google refuse le message sans prévenir */
+const MSG_T = { probleme: 'Un problème', idee: 'Une idée', mot: 'Un mot', autre: 'Autre' };
 const msgNew = () => !(S.meta && S.meta.msgSeen) && todayKey() < '2027-02-01';
 function msgInfo() {
   const ua = navigator.userAgent || '', ios = /iPhone|iPad|iPod/.test(ua) ? 'iOS ' + ((ua.match(/OS (\d+)[_.](\d+)/) || []).slice(1, 3).join('.')) : '', and = (ua.match(/Android [\d.]+/) || [''])[0];
@@ -2469,7 +2471,7 @@ function msgFlush() {
   msgBusy = true;
   return Promise.all(out.map(m => {
     const body = new URLSearchParams(), put = (k, v) => body.append('entry.' + MSG.f[k], v || '');
-    put('type', m.type); put('msg', m.msg); put('contact', m.contact); put('info', m.info);
+    put('type', MSG_T[m.type] || MSG_T.autre); put('msg', m.msg); put('contact', m.contact); put('info', m.info);
     return fetch(MSG.url, { method: 'POST', mode: 'no-cors', body }).then(() => m.id, () => null);
   })).then(ids => {
     msgBusy = false; const sent = ids.filter(Boolean);
@@ -2482,9 +2484,9 @@ function msgSheet(s) {
   if (s.done) return `<div class="msg-done"><div class="msg-ic">${ICON_CHECK}</div><h2>${s.done === 'sent' ? 'Message envoyé' : 'Message gardé'}</h2><p class="msg-dua" lang="ar" data-notr>جزاك الله خيرًا</p>
     <p class="hint">${s.done === 'sent' ? `On lit chaque message. Si tu as laissé un contact, on te répond bientôt, ${AR('إن شاء الله')}.` : 'Il partira tout seul dès que possible.'}</p></div>
     <div class="acts"><button type="button" class="btn primary" data-act="close">Fermer</button></div>`;
-  const ph = { probleme: "Que s'est-il passé ? Sur quel écran ?", idee: "Ton idée pour l'appli…", mot: 'Ton message…' }[s.type];
+  const ph = { probleme: "Que s'est-il passé ? Sur quel écran ?", idee: "Ton idée pour l'appli…", mot: 'Ton message…', autre: 'Ton message…' }[s.type];
   return `<div class="sh-head"><div><h2>Nous écrire</h2><p class="hint">Un souci, une idée, un mot : ton message arrive à l'équipe de l'appli. On lit tout.</p></div></div>
-    <div class="field"><span>C'est…</span><div class="opts">${[['probleme', 'Un problème'], ['idee', 'Une idée'], ['mot', 'Un mot']].map(([v, l]) => `<button type="button" class="opt" data-act="msg-type" data-v="${v}" aria-pressed="${s.type === v}">${l}</button>`).join('')}</div></div>
+    <div class="field"><span>C'est…</span><div class="opts" style="display:grid;grid-template-columns:1fr 1fr">${Object.entries(MSG_T).map(([v, l]) => `<button type="button" class="opt" data-act="msg-type" data-v="${v}" aria-pressed="${s.type === v}">${l}</button>`).join('')}</div></div>
     <label class="field"><span>Ton message</span><textarea class="input" id="msg-text" rows="4" maxlength="1500" placeholder="${ph}">${esc(s.text)}</textarea>${s.err ? `<p class="err">${esc(s.err)}</p>` : ''}</label>
     <label class="field"><span>Pour qu'on te réponde (facultatif)</span><input class="input" id="msg-contact" maxlength="120" autocomplete="off" placeholder="E-mail ou téléphone" value="${esc(s.contact)}"><p class="hint">Laisse vide pour rester anonyme.</p></label>
     <div class="switch-row"><div><b>Joindre les infos techniques</b><small>Version de l'appli, type de téléphone, langue et réglages. Ni ton nom ni tes notes.</small></div><button type="button" class="switch" role="switch" aria-checked="${s.tech}" data-act="msg-tech" aria-label="Joindre les infos techniques"></button></div>
